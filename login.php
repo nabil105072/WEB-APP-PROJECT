@@ -8,7 +8,10 @@ $email = '';
 
 // Redirect users who already have a login session.
 if (isLoggedIn()) {
-    header('Location: index.php');
+    $destination = ($_SESSION['user_role'] ?? '') === 'admin'
+        ? 'admin/index.php'
+        : 'index.php';
+    header('Location: ' . $destination);
     exit;
 }
 
@@ -45,12 +48,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
 
         // Authenticate customer.
-        $result = loginUser($pdo, $email, $password);
+        $result = loginUser($pdo, $email, $password, 'customer');
 
         if ($result['success']) {
 
-            // Temporary redirect until integration.
-            header('Location: index.php');
+            $destination = ($result['role'] ?? '') === 'admin'
+                ? 'admin/index.php'
+                : 'index.php';
+            header('Location: ' . $destination);
             exit;
 
         } else {
@@ -77,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
 
     <h1>TUTU Marketplace</h1>
-    <h2>Customer Login</h2>
+    <h2>Sign In</h2>
 
     <?php if ($error !== ''): ?>
 

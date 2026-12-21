@@ -155,7 +155,7 @@ try {
                 ON oi.order_id = o.order_id
             INNER JOIN product_variants pv
                 ON oi.variant_id = pv.variant_id
-            WHERE o.order_status IN ('confirmed', 'processing', 'shipped', 'delivered')
+            WHERE o.order_status IN ('confirmed', 'processing', 'completed')
             GROUP BY pv.product_id
         ) AS sales
             ON p.product_id = sales.product_id

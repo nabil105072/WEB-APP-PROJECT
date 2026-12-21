@@ -277,7 +277,7 @@ delivery details, order totals and order status.
 | subtotal | DECIMAL(10,2) | NN, Default: 0.00, CHECK >= 0 | Total item cost |
 | delivery_fee | DECIMAL(10,2) | NN, Default: 0.00, CHECK >= 0 | Delivery charge |
 | total_amount | DECIMAL(10,2) | NN, Default: 0.00, CHECK | Final order amount |
-| order_status | ENUM | NN, Default: pending | Current order status |
+| order_status | ENUM | NN, Default: pending_payment | Current order status |
 | order_createdat | DATETIME | Default: CURRENT_TIMESTAMP | Order creation date |
 | order_updatedat | DATETIME | Automatic timestamp update | Last order modification |
 
@@ -288,12 +288,15 @@ delivery details, order totals and order status.
 
 **Allowed Order Statuses:**
 
-- pending
+- pending_payment
 - confirmed
 - processing
-- shipped
-- delivered
+- completed
 - cancelled
+- failed
+
+Status changes must follow the application transition rules. The administrator
+module records each order-status change in `audit_logs`.
 
 **Validation Constraints:**
 
@@ -398,6 +401,32 @@ The database supports the refunded status, but the
 current payment creation function only accepts pending,
 successful and failed statuses.
 
+### 3.12 Administrator Audit Logs
+
+**Table Name:** audit_logs
+
+**Purpose:** Records administrative changes to products,
+categories, member statuses and order statuses.
+
+| Attribute | Data Type | Constraints / Default | Description |
+|---|---|---|---|
+| audit_id | BIGINT UNSIGNED | PK, AI | Unique audit entry |
+| admin_user_id | INT UNSIGNED | FK, NN | Administrator who made the change |
+| action_type | VARCHAR(60) | NN | Action performed |
+| entity_type | VARCHAR(40) | NN | Type of record changed |
+| entity_id | INT UNSIGNED | NN | Identifier of the changed record |
+| old_values | TEXT | NULL | JSON snapshot of values before the change |
+| new_values | TEXT | NULL | JSON snapshot of values after the change |
+| created_at | DATETIME | Default: CURRENT_TIMESTAMP | Time of the action |
+
+**Foreign Key:**
+
+- admin_user_id references users(user_id).
+- ON DELETE RESTRICT.
+
+The application inserts an audit entry in the same transaction
+as each required administrator change.
+
 ## 4. Database Relationships
 
 | Parent Table | Child Table | Relationship | Foreign Key | Delete Rule |
@@ -416,6 +445,7 @@ successful and failed statuses.
 | carts | cart_items | One-to-Many | cart_id | CASCADE |
 | orders | order_items | One-to-Many | order_id | RESTRICT |
 | orders | payments | One-to-Many | order_id | RESTRICT |
+| users | audit_logs | One-to-Many | admin_user_id | RESTRICT |
 
 For one-to-many relationships, a parent record may
 have zero or multiple child records.
@@ -469,7 +499,7 @@ input values.
 ### 5.7 Transaction Management
 
 The InnoDB storage engine supports database
-transactions used during checkout.
+transactions used during checkout and administrator changes.
 
 The checkout transaction groups the following
 operations:
@@ -480,6 +510,9 @@ operations:
 4. Dummy payment recording.
 5. Order status confirmation.
 6. Shopping cart item removal.
+
+Administrator changes that update a record and its audit entry are also
+committed in a single transaction.
 
 If an operation fails before the transaction is
 committed, the checkout function performs a rollback.
@@ -544,10 +577,11 @@ to support fixed-precision financial storage.
 The Tutu Marketplace database provides a relational
 foundation for a single-vendor e-commerce system.
 
-Its 11 interconnected tables support customer
+Its 12 interconnected tables support customer
 management, product catalogues, product
 customisation, inventory tracking, shopping carts,
-order processing and simulated payments.
+order processing, simulated payments and
+administrator audit history.
 
 Database constraints and transactional back-end
 operations help maintain data consistency and

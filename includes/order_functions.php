@@ -96,7 +96,7 @@ function createOrder(
                 :subtotal,
                 :delivery_fee,
                 :total_amount,
-                'pending'
+                'pending_payment'
             )";
 
     $stmt = $pdo->prepare($sql);
