@@ -52,32 +52,37 @@ http://localhost/phpmyadmin/
 6. Wait until the import completes successfully.
 
 The SQL script automatically creates the
-Tutu_marketplace database and its 11 tables.
+Tutu_marketplace database and its 12 tables.
 
 Use a fresh database for the initial installation.
 Do not delete or overwrite an existing database
 containing important records.
 
+For an existing project database, make a backup first and
+apply database/migrations/001_admin_controls.sql once.
+The migration maps pending orders to pending_payment and
+shipped or delivered orders to completed. Do not re-import
+database/schema.sql into an existing database.
+
 ## 5. Import the Seed Data
 
 1. Select the Tutu_marketplace database.
 2. Open the Import tab.
-3. Select database/seed.sql.
+3. Select database/seed_full.sql.
 4. Click Import or Go.
 
-The seed data provides the initial product
-catalogue and inventory records.
+The full seed data provides the four required categories,
+20 products and their inventory variants.
 
 Expected initial records:
 
 | Table | Expected Records |
 |---|---:|
-| categories | 1 |
-| products | 2 |
-| product_variants | 5 |
+| categories | 4 |
+| products | 20 |
 
-Import seed.sql only once into a fresh database
-to avoid duplicate records.
+Import seed_full.sql only once into a fresh database.
+Do not import both seed files into the same database.
 
 ## 6. Configure the Database Connection
 
@@ -129,50 +134,33 @@ Expected tables:
 9. orders
 10. order_items
 11. payments
+12. audit_logs
 
-Total: 11 tables.
+Total: 12 tables.
 
 ## 8. Verify Product Seed Data
 
-Run:
+Confirm there are 20 seeded products:
 
 ```sql
-SELECT product_id,
-       product_name,
-       product_price
-FROM products;
+SELECT COUNT(*) AS product_count FROM products;
 ```
 
-Expected initial products:
-
-| Product | Base Price |
-|---|---:|
-| Ori-Asli | RM 8.00 |
-| Vari-Candy | RM 12.00 |
-
-Verify product variants:
+The result should be 20. Confirm the four categories with:
 
 ```sql
-SELECT variant_id,
-       sku,
-       colour,
-       stock_quantity
-FROM product_variants;
+SELECT COUNT(*) AS category_count FROM categories;
 ```
 
-Expected initial inventory:
+The result should be 4. To inspect product variants, run:
 
-| SKU | Colour | Stock |
-|---|---|---:|
-| ORI-NAT-001 | Natural | 30 |
-| ORI-BLK-002 | Black | 20 |
-| VAR-PNK-001 | Pink | 25 |
-| VAR-BLU-002 | Blue | 25 |
-| VAR-GRN-003 | Green | 20 |
+```sql
+SELECT variant_id, sku, colour, stock_quantity
+FROM product_variants
+ORDER BY variant_id;
+```
 
-These are initial development values.
-Stock quantities will change during testing
-and successful checkout operations.
+Stock quantities change during testing and successful checkout.
 
 ## 9. Access the Application
 
@@ -265,11 +253,15 @@ include paths are correct.
 - [ ] Apache running.
 - [ ] MySQL running.
 - [ ] Database schema imported.
-- [ ] All 11 tables verified.
+- [ ] All 12 tables verified.
 - [ ] Seed data imported.
 - [ ] Database connection configured.
 - [ ] Product records verified.
 - [ ] Application accessible through localhost.
+
+For an existing installation, back up the database and apply
+`database/migrations/001_admin_controls.sql` once. Do not import the full
+schema again into a database that already contains project data.
 
 ## 14. Conclusion
 

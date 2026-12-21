@@ -7,6 +7,8 @@ developed for TMN3223 Web Application Development Project 2.
 
 The platform focuses on selling customisable tote bags,
 including Ori-Asli and Vari-Candy collections.
+Its catalogue also includes Sarawak-inspired accessories and
+handicrafts to meet the assessment's product requirements.
 
 ## Technologies Used
 
@@ -16,6 +18,28 @@ including Ori-Asli and Vari-Candy collections.
 - XAMPP
 - GitHub
 - Visual Studio Code
+- Chart.js 4.4.8 (loaded from jsDelivr for the admin dashboard charts)
+
+## Admin Dashboard
+
+Open `admin/` from the public site's **Admin Login** link. Access is limited to
+active accounts with the `admin` role. New registrations are customer accounts;
+there is no public administrator registration. Create the administrator test
+account from the project directory with
+`php database/create_admin_account.php`. The script is CLI-only, validates the
+assessment password rules, and stores an Argon2id hash. Do not put its password
+in the public repository; provide the test credentials through the private
+assessment submission.
+
+The dashboard reports successful sales using the selected date range and
+category. The category comparison chart continues to show every category.
+Low stock means five or fewer units across active product variants. Chart.js is
+loaded from a CDN, so the dashboard charts require an internet connection.
+Include Chart.js and its source/version in the required third-party usage report.
+
+For an existing database, back it up and apply
+`database/migrations/001_admin_controls.sql` once. Do not re-import
+`database/schema.sql` into a database that already contains project data.
 
 ## Project Structure
 
@@ -23,12 +47,27 @@ including Ori-Asli and Vari-Candy collections.
 WEB-APP-PROJECT/
 ├── config/
 │   └── database.example.php
+├── admin/
+│   ├── login.php
+│   ├── index.php
+│   ├── products.php
+│   ├── categories.php
+│   ├── members.php
+│   ├── orders.php
+│   └── audit_logs.php
 ├── database/
 │   ├── schema.sql
-│   └── seed.sql
+│   ├── seed_full.sql
+│   ├── create_admin_account.php
+│   └── migrations/
+│       └── 001_admin_controls.sql
 ├── includes/
 │   ├── product_functions.php
-│   └── inventory_functions.php
+│   ├── inventory_functions.php
+│   ├── admin_auth.php
+│   └── admin_functions.php
+├── css/admin.css
+├── js/admin-dashboard.js
 ├── index.php
 ├── .gitignore
 └── README.md
@@ -44,7 +83,7 @@ WEB-APP-PROJECT/
 6. Open http://localhost/phpmyadmin.
 7. Import database/schema.sql.
 8. Select the Tutu_marketplace database.
-9. Import database/seed.sql once.
+9. Import database/seed_full.sql once to add the four categories and 20 products.
 10. Copy config/database.example.php to config/database.php.
 11. Configure the database credentials if necessary.
 12. Open http://localhost/tutu-marketplace/.
@@ -66,12 +105,12 @@ WEB-APP-PROJECT/
 - [x] Database schema
 - [x] Sample product data
 - [x] Database connection
+- [x] Admin dashboard and management module (local implementation)
 - [x] Product retrieval functions
 - [ ] Inventory management testing
 - [ ] User authentication
 - [ ] Shopping cart and checkout
 - [ ] Order management
-- [ ] Admin dashboard
 - [ ] System integration
 - [ ] Final testing and deployment
 

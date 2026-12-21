@@ -365,7 +365,7 @@ $items = getOrderItems(
 ### 6.5 createOrder()
 
 Purpose:
-Create a new order with pending status.
+Create a new order with pending_payment status.
 
 Parameters:
 
@@ -746,6 +746,21 @@ administrator retrieval functions.
 
 Member 6 must implement the required administrator
 queries and reporting operations.
+
+The order-status values are:
+
+- pending_payment
+- confirmed
+- processing
+- completed
+- cancelled
+- failed
+
+Allowed transitions are pending_payment to confirmed, cancelled or failed;
+confirmed to processing; and processing to completed. Confirmation requires
+a successful payment, and marking an order failed requires a failed payment.
+Completed, cancelled and failed are final statuses. Each administrator change
+must be written to `audit_logs` in the same database transaction.
 
 ## 12. Security Requirements
 

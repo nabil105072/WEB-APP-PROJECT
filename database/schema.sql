@@ -219,13 +219,13 @@ CREATE TABLE orders (
     total_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
 
     order_status ENUM(
-        'pending',
+        'pending_payment',
         'confirmed',
         'processing',
-        'shipped',
-        'delivered',
-        'cancelled'
-    ) NOT NULL DEFAULT 'pending',
+        'completed',
+        'cancelled',
+        'failed'
+    ) NOT NULL DEFAULT 'pending_payment',
 
     order_createdat DATETIME DEFAULT CURRENT_TIMESTAMP,
     order_updatedat DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -307,5 +307,26 @@ CREATE TABLE payments (
         ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
+-- =============================================
+-- 12. ADMINISTRATOR AUDIT LOGS
+-- =============================================
+
+CREATE TABLE audit_logs (
+    audit_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    admin_user_id INT UNSIGNED NOT NULL,
+    action_type VARCHAR(60) NOT NULL,
+    entity_type VARCHAR(40) NOT NULL,
+    entity_id INT UNSIGNED NOT NULL,
+    old_values TEXT,
+    new_values TEXT,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    INDEX idx_audit_entity_created (entity_type, entity_id, created_at),
+    INDEX idx_audit_admin_created (admin_user_id, created_at),
+
+    FOREIGN KEY (admin_user_id)
+        REFERENCES users(user_id)
+        ON DELETE RESTRICT
+) ENGINE=InnoDB;
 
 

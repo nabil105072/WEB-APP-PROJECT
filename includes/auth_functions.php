@@ -151,7 +151,8 @@ function registerUser(PDO $pdo, array $data): array
 function loginUser(
     PDO $pdo,
     string $email,
-    string $password
+    string $password,
+    ?string $requiredRole = null
 ): array {
     $email = strtolower(trim($email));
 
@@ -182,6 +183,16 @@ function loginUser(
                 $user['user_password_hash']
             ) ||
             $user['user_status'] !== 'active'
+        ) {
+            return [
+                'success' => false,
+                'message' => 'Invalid credentials or inactive account.'
+            ];
+        }
+
+        if (
+            $requiredRole !== null &&
+            $user['user_role'] !== $requiredRole
         ) {
             return [
                 'success' => false,
