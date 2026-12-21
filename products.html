@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Sarawak Crafts &amp; Totes | Tutu Marketplace</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <meta name="description" content="Browse, search, and filter 20+ Sarawak-inspired tote bags, customisable canvas carryalls, accessories, and traditional handicrafts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="products">
+  <!-- Announcement Strip -->
+  <div class="top-ribbon">
+    <div class="container ribbon-inner">
+      <span>Borneo Artisan Collective &bull; Kota Samarahan &amp; Kuching</span>
+      <span class="ribbon-promo">Launch Promo: Use code <strong>TUTU20</strong> for 20% off any 2+ totes</span>
+    </div>
+  </div>
+
+  <!-- Primary Site Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-mark" aria-label="Tutu Marketplace Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="10" fill="#D92662"/>
+            <path d="M12 13V10C12 7.8 14.7 6 18 6C21.3 6 24 7.8 24 10V13" stroke="#FFFDF9" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M9 13H27L25.5 28H10.5L9 13Z" stroke="#FFFDF9" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M14 20L18 17L22 20L18 23L14 20Z" fill="#F4C95D"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Tutu Marketplace</strong>
+          <small>by ToteCharm.co</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <ul class="nav-list" id="navList">
+          <li class="nav-pill-track" aria-hidden="true"><span class="nav-pill-glide" id="navPillGlide"></span></li>
+          <li><a href="index.html" class="nav-link" data-nav-key="home">Home</a></li>
+          <li><a href="products.html" class="nav-link active" data-nav-key="products" aria-current="page">Explore Crafts</a></li>
+          <li><a href="product-detail.html?id=1" class="nav-link" data-nav-key="detail">Tote Studio</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-ghost btn-sm" id="authNavLink">Sign In</a>
+
+        <button type="button" class="likes-trigger" id="likesOpenBtn" aria-label="Open Liked crafts">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="action-label">Likes</span>
+          <span class="likes-badge" id="likesBadge">0</span>
+        </button>
+
+        <button type="button" class="cart-trigger" id="cartOpenBtn" aria-label="Open shopping bag">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="action-label">Bag</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sticky Header Context String -->
+    <div class="sticky-header-string" id="stickyHeaderString" aria-live="polite">
+      <div class="container sticky-string-inner">
+        <span class="sticky-string-dot" aria-hidden="true"></span>
+        <span class="sticky-string-text" id="stickyStringText">Explore Crafts • All Categories • Sorted by Best Sellers</span>
+      </div>
+    </div>
+
+    <div class="pua-border" aria-hidden="true"></div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-kicker">Live Interactive Catalog</span>
+        <h1>Sarawak Crafts &amp; Custom Totes</h1>
+        <p class="readable-measure">Search by keyword, filter across all 4 craft categories, or narrow down by price and stock availability without reloading the page.</p>
+      </div>
+    </section>
+
+    <section class="catalog-section">
+      <div class="container catalog-layout">
+        <!-- Sidebar Filters (Collapsible Drawer Toggle on Mobile) -->
+        <aside class="filter-panel" id="filterPanel" aria-label="Product filters">
+          <div class="filter-header">
+            <h2>Filter Crafts</h2>
+            <div class="filter-header-actions">
+              <button type="button" class="text-link-btn" id="resetFiltersBtn">Reset All</button>
+              <button type="button" class="mobile-filter-collapse-btn" id="mobileFilterToggle" aria-expanded="false" aria-controls="catalogFilterForm">
+                Filters
+              </button>
+            </div>
+          </div>
+
+          <form id="catalogFilterForm" class="filter-form-body" novalidate>
+            <div class="field-group">
+              <label for="searchInput">Keyword Search</label>
+              <div class="search-input-wrap">
+                <input type="search" id="searchInput" name="q" placeholder="e.g. Ori-Asli, Hornbill, Rattan..." maxlength="100" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="categorySelect">Craft Category</label>
+              <select id="categorySelect" name="category">
+                <option value="all">All Categories (20)</option>
+                <option value="Customisable Tote Bags">Customisable Tote Bags</option>
+                <option value="Sarawak-Inspired Tote Bags">Sarawak-Inspired Tote Bags</option>
+                <option value="Locally Designed Accessories">Locally Designed Accessories</option>
+                <option value="Sarawak Handicrafts">Sarawak Handicrafts</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label>Price Range (RM)</label>
+              <div class="price-inputs">
+                <div>
+                  <label for="minPriceInput" class="sr-only">Minimum price in RM</label>
+                  <input type="number" id="minPriceInput" name="min_price" placeholder="Min" min="0" max="99999.99" step="0.50">
+                </div>
+                <span aria-hidden="true">&ndash;</span>
+                <div>
+                  <label for="maxPriceInput" class="sr-only">Maximum price in RM</label>
+                  <input type="number" id="maxPriceInput" name="max_price" placeholder="Max" min="0" max="99999.99" step="0.50">
+                </div>
+              </div>
+              <p class="field-error" id="priceFilterError" role="alert"></p>
+            </div>
+
+            <div class="field-group checkbox-stack">
+              <label class="checkbox-label">
+                <input type="checkbox" id="inStockOnly" name="in_stock">
+                <span>In stock only</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="customisableOnly" name="customisable">
+                <span>Customisable totes only</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="bestsellersOnly" name="bestsellers">
+                <span>Best sellers only</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="likedOnly" name="liked">
+                <span>My Likes only</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Apply Filters</button>
+          </form>
+        </aside>
+
+        <!-- Main Results Area -->
+        <div class="catalog-results">
+          <!-- Sticky Mobile-Friendly Category Strip with Masked Scroll Edges & Rubber-Band Resistance -->
+          <div class="sticky-filter-bar" id="stickyFilterBar">
+            <div class="category-pills-mask" id="categoryPillsMask">
+              <div class="category-pills" id="categoryPillsTrack" role="tablist" aria-label="Quick category filter">
+                <button type="button" class="pill-btn active" data-category="all">All Crafts</button>
+                <button type="button" class="pill-btn" data-category="Customisable Tote Bags">Customisable Totes</button>
+                <button type="button" class="pill-btn" data-category="Sarawak-Inspired Tote Bags">Sarawak Totes</button>
+                <button type="button" class="pill-btn" data-category="Locally Designed Accessories">Accessories</button>
+                <button type="button" class="pill-btn" data-category="Sarawak Handicrafts">Handicrafts</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div class="results-meta">
+              <p id="resultsSummary" aria-live="polite">Loading Sarawak craft catalog&hellip;</p>
+            </div>
+
+            <div class="sort-control">
+              <label for="sortSelect">Sort by:</label>
+              <select id="sortSelect" name="sort">
+                <option value="bestsellers" selected>Best Sellers</option>
+                <option value="rating-desc">Highest Rated</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A &ndash; Z</option>
+                <option value="stock-desc">Availability: Highest Stock</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="error-banner" id="catalogErrorBanner" role="alert" hidden>
+            <div>
+              <strong>Unable to fetch live catalog data</strong>
+              <p id="catalogErrorText">A network or server error occurred while loading products.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="retryFetchBtn">Retry Request</button>
+          </div>
+
+          <div class="product-grid" id="productGrid" aria-live="polite">
+            <!-- Skeleton handoff -> reflowing product cards populated asynchronously -->
+          </div>
+
+          <div class="empty-state" id="emptyCatalogState" hidden>
+            <h3>No Sarawak crafts matched your filters</h3>
+            <p class="readable-measure">Try clearing your keyword search, widening your RM price range, or browsing all categories.</p>
+            <button type="button" class="btn btn-primary" id="emptyResetBtn">Reset All Filters</button>
+          </div>
+
+          <nav class="pagination-bar" id="paginationControls" aria-label="Catalog pagination">
+            <!-- Rendered dynamically by js/app.js -->
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Drawer Backdrop -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <!-- Slide-Over Likes Drawer (Opt-In Local Storage) -->
+  <aside class="side-drawer likes-drawer" id="likesDrawer" aria-label="Liked Crafts" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2>Your Likes</h2>
+        <p class="drawer-sub">Shortlist favourite Sarawak crafts &amp; totes</p>
+      </div>
+      <button type="button" class="icon-close" id="likesCloseBtn" aria-label="Close Likes">&times;</button>
+    </div>
+
+    <!-- Opt-In LocalStorage Persistence Switch -->
+    <div class="likes-storage-bar">
+      <div class="storage-copy">
+        <strong>Save Likes on this device</strong>
+        <small id="likesStorageHint">Session only &mdash; toggle on to keep Likes in local storage</small>
+      </div>
+      <label class="toggle-switch" aria-label="Save Likes to local storage">
+        <input type="checkbox" id="likesPersistToggle">
+        <span class="toggle-track" aria-hidden="true"></span>
+      </label>
+    </div>
+
+    <div class="drawer-body" id="likesItemsContainer">
+      <!-- Populated dynamically by js/app.js -->
+    </div>
+
+    <div class="drawer-footer">
+      <a href="products.html?liked=1" class="btn btn-secondary btn-block btn-sm" id="viewLikesCatalogBtn">Filter Likes in Catalog</a>
+      <button type="button" class="btn btn-ghost btn-block btn-sm" id="clearLikesBtn" disabled>Clear Likes</button>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Cart Preview Drawer -->
+  <aside class="side-drawer cart-drawer" id="cartDrawer" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2>Your Craft Bag</h2>
+        <p class="drawer-sub">Swipe left on an item or pick a quantity to remove &bull; Instant Undo</p>
+      </div>
+      <button type="button" class="icon-close" id="cartCloseBtn" aria-label="Close shopping bag">&times;</button>
+    </div>
+
+    <!-- Live TUTU20 Take-2 Tote Bundle Progress -->
+    <div class="bundle-meter" id="bundleMeter" hidden>
+      <div class="bundle-meter-top">
+        <span id="bundleMeterText">Add 2 tote bags to unlock 20% off (TUTU20)</span>
+        <button type="button" class="bundle-apply-chip" id="bundleQuickApplyBtn" hidden>Apply TUTU20</button>
+      </div>
+      <div class="bundle-track" aria-hidden="true">
+        <div class="bundle-fill" id="bundleMeterFill"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Populated dynamically by js/app.js -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="promo-box" id="promoBox">
+        <label for="promoInput" class="sr-only">Promo code</label>
+        <input type="text" id="promoInput" placeholder="Add items to use promo code" maxlength="20" disabled>
+        <button type="button" class="btn btn-secondary btn-sm" id="applyPromoBtn" disabled>Apply</button>
+      </div>
+      <p class="promo-feedback" id="promoFeedback" role="status"></p>
+
+      <div class="summary-rows">
+        <div class="summary-row"><span>Subtotal</span><strong id="cartSubtotal">RM 0.00</strong></div>
+        <div class="summary-row discount-row" id="discountRow" hidden><span>Promo Discount</span><strong id="cartDiscount">-RM 0.00</strong></div>
+        <div class="summary-row total-row"><span>Estimated Total</span><strong id="cartTotal">RM 0.00</strong></div>
+      </div>
+
+      <a href="checkout.html" class="btn btn-primary btn-block is-disabled" id="proceedCheckoutBtn" aria-disabled="true" tabindex="-1">Proceed to Checkout</a>
+      <button type="button" class="btn btn-ghost btn-block btn-sm" id="clearCartBtn" disabled>Clear Bag</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification with Instant Undo / Action Support -->
+  <div class="toast" id="toastNotice" role="status" aria-live="polite">
+    <span class="toast-msg" id="toastMsg"></span>
+    <button type="button" class="toast-undo-btn" id="toastUndoBtn" hidden>Undo</button>
+  </div>
+
+  <!-- Site Footer with Smooth Dynamic Dropdowns -->
+  <footer class="site-footer">
+    <div class="pua-border" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-mark">
+          <span class="brand-text">
+            <strong>Tutu Marketplace</strong>
+            <small>Carry Your Sarawak Vibe</small>
+          </span>
+        </div>
+        <p class="readable-measure">A student-founded digital marketplace in Kota Samarahan &amp; Kuching connecting local Sarawakian illustrators, weavers, and craft makers with everyday shoppers.</p>
+      </div>
+
+      <div class="footer-col footer-accordion" data-footer-section="marketplace">
+        <h3 class="footer-heading">
+          <button type="button" class="footer-accordion-trigger" aria-expanded="true" aria-controls="footerPanelMarketplace">
+            <span>Marketplace</span>
+            <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </h3>
+        <div class="footer-accordion-panel" id="footerPanelMarketplace">
+          <div class="footer-accordion-inner">
+            <ul>
+              <li><a href="products.html?category=Customisable+Tote+Bags">Customisable Tote Bags</a></li>
+              <li><a href="products.html?category=Sarawak-Inspired+Tote+Bags">Sarawak-Inspired Totes</a></li>
+              <li><a href="products.html?category=Locally+Designed+Accessories">Local Accessories</a></li>
+              <li><a href="products.html?category=Sarawak+Handicrafts">Sarawak Handicrafts</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col footer-accordion" data-footer-section="delivery">
+        <h3 class="footer-heading">
+          <button type="button" class="footer-accordion-trigger" aria-expanded="true" aria-controls="footerPanelDelivery">
+            <span>Delivery &amp; Pickup</span>
+            <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </h3>
+        <div class="footer-accordion-panel" id="footerPanelDelivery">
+          <div class="footer-accordion-inner">
+            <ul>
+              <li>UNIMAS Campus Pickup &mdash; Free (1&ndash;2 days)</li>
+              <li>Kuching &amp; Samarahan &mdash; RM 5.00</li>
+              <li>Sarawak Inter-Town &mdash; RM 8.00 &ndash; RM 10.00</li>
+              <li>Peninsular Malaysia &mdash; RM 12.00 &ndash; RM 15.00</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col footer-accordion" data-footer-section="studio">
+        <h3 class="footer-heading">
+          <button type="button" class="footer-accordion-trigger" aria-expanded="true" aria-controls="footerPanelStudio">
+            <span>Studio Info</span>
+            <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </h3>
+        <div class="footer-accordion-panel" id="footerPanelStudio">
+          <div class="footer-accordion-inner">
+            <ul>
+              <li>Base: Kota Samarahan, Sarawak</li>
+              <li>Payments: FPX, DuitNow QR, Cards</li>
+              <li>Project: TMN3223 Web App Dev</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> Tutu Marketplace (totecharm.co) &bull; JawBawls Team, UNIMAS.</p>
+      <p class="footer-note">Supporting Sarawak artisans &amp; UN SDG 4 Applied Digital Entrepreneurship.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
