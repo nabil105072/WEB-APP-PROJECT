@@ -11,61 +11,139 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     requireAdminPost();
 
-    $memberId = filter_var($_POST['user_id'] ?? '', FILTER_VALIDATE_INT);
-    $newStatus = adminPostString('user_status');
+    $action = adminPostString('action');
+    if ($action === 'delete_member') {
+        $deleteMemberId = filter_var(
+            $_POST['user_id'] ?? '',
+            FILTER_VALIDATE_INT
+        );
 
-    if ($memberId === false || $memberId <= 0) {
-        $error = 'Choose a valid member account.';
-    } elseif (!in_array($newStatus, ['active', 'inactive'], true)) {
-        $error = 'Choose a valid account status.';
-    } else {
-        try {
-            $pdo->beginTransaction();
-            $memberStmt = $pdo->prepare(
-                "SELECT user_name, user_email, user_status
-                 FROM users
-                 WHERE user_id = :user_id
-                   AND user_role = 'customer'
-                 FOR UPDATE"
-            );
-            $memberStmt->execute(['user_id' => $memberId]);
-            $oldMember = $memberStmt->fetch(PDO::FETCH_ASSOC);
+        if ($deleteMemberId === false || $deleteMemberId <= 0) {
+            $error = 'Choose a valid member account to delete.';
+        } else {
+            try {
+                $pdo->beginTransaction();
+                $memberStmt = $pdo->prepare(
+                    "SELECT user_name, user_email, user_contact,
+                            user_status, created_at
+                     FROM users
+                     WHERE user_id = :user_id
+                       AND user_role = 'customer'
+                     FOR UPDATE"
+                );
+                $memberStmt->execute(['user_id' => $deleteMemberId]);
+                $oldMember = $memberStmt->fetch(PDO::FETCH_ASSOC);
 
-            if (!$oldMember) {
-                $pdo->rollBack();
-                $error = 'That member account could not be found.';
-            } elseif ($oldMember['user_status'] === $newStatus) {
-                $pdo->rollBack();
-                $error = 'The member already has that status.';
-            } else {
-                $updateStmt = $pdo->prepare(
-                    "UPDATE users
-                     SET user_status = :user_status
+                if (!$oldMember) {
+                    throw new RuntimeException('That member account could not be found.');
+                }
+
+                $dependencyChecks = [
+                    'order history' => 'SELECT COUNT(*) FROM orders WHERE user_id = :user_id',
+                    'customisation history' => 'SELECT COUNT(*) FROM customisations WHERE user_id = :user_id',
+                    'audit history' => "SELECT COUNT(*)
+                        FROM audit_logs
+                        WHERE entity_type = 'user' AND entity_id = :user_id"
+                ];
+
+                foreach ($dependencyChecks as $recordType => $query) {
+                    $dependencyStmt = $pdo->prepare($query);
+                    $dependencyStmt->execute(['user_id' => $deleteMemberId]);
+                    if ((int) $dependencyStmt->fetchColumn() > 0) {
+                        throw new RuntimeException(
+                            'This member has ' . $recordType .
+                            ' and cannot be permanently deleted. Deactivate the account instead.'
+                        );
+                    }
+                }
+
+                recordAdminAudit(
+                    $pdo,
+                    'member_deleted',
+                    'user',
+                    (int) $deleteMemberId,
+                    $oldMember,
+                    null
+                );
+                $deleteStmt = $pdo->prepare(
+                    "DELETE FROM users
                      WHERE user_id = :user_id
                        AND user_role = 'customer'"
                 );
-                $updateStmt->execute([
-                    'user_status' => $newStatus,
-                    'user_id' => $memberId
-                ]);
-                recordAdminAudit(
-                    $pdo,
-                    'member_status_updated',
-                    'user',
-                    (int) $memberId,
-                    ['user_status' => $oldMember['user_status']],
-                    ['user_status' => $newStatus]
-                );
+                $deleteStmt->execute(['user_id' => $deleteMemberId]);
                 $pdo->commit();
-                header('Location: members.php?saved=1');
+                header('Location: members.php?deleted=1');
                 exit;
+            } catch (RuntimeException $e) {
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                }
+                $error = $e->getMessage();
+            } catch (PDOException $e) {
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                }
+                error_log($e->getMessage());
+                $error = 'Member could not be deleted because it may still be linked to marketplace records.';
             }
-        } catch (PDOException $e) {
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
+        }
+    } else {
+        $memberId = filter_var($_POST['user_id'] ?? '', FILTER_VALIDATE_INT);
+        $newStatus = adminPostString('user_status');
+
+        if ($memberId === false || $memberId <= 0) {
+            $error = 'Choose a valid member account.';
+        } elseif (!in_array($newStatus, ['active', 'inactive'], true)) {
+            $error = 'Choose a valid account status.';
+        } else {
+            try {
+                $pdo->beginTransaction();
+                $memberStmt = $pdo->prepare(
+                    "SELECT user_name, user_email, user_status
+                     FROM users
+                     WHERE user_id = :user_id
+                       AND user_role = 'customer'
+                     FOR UPDATE"
+                );
+                $memberStmt->execute(['user_id' => $memberId]);
+                $oldMember = $memberStmt->fetch(PDO::FETCH_ASSOC);
+
+                if (!$oldMember) {
+                    $pdo->rollBack();
+                    $error = 'That member account could not be found.';
+                } elseif ($oldMember['user_status'] === $newStatus) {
+                    $pdo->rollBack();
+                    $error = 'The member already has that status.';
+                } else {
+                    $updateStmt = $pdo->prepare(
+                        "UPDATE users
+                         SET user_status = :user_status
+                         WHERE user_id = :user_id
+                           AND user_role = 'customer'"
+                    );
+                    $updateStmt->execute([
+                        'user_status' => $newStatus,
+                        'user_id' => $memberId
+                    ]);
+                    recordAdminAudit(
+                        $pdo,
+                        'member_status_updated',
+                        'user',
+                        (int) $memberId,
+                        ['user_status' => $oldMember['user_status']],
+                        ['user_status' => $newStatus]
+                    );
+                    $pdo->commit();
+                    header('Location: members.php?saved=1');
+                    exit;
+                }
+            } catch (PDOException $e) {
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                }
+                error_log($e->getMessage());
+                $error = 'Member status could not be updated.';
             }
-            error_log($e->getMessage());
-            $error = 'Member status could not be updated.';
         }
     }
 }
@@ -127,12 +205,15 @@ require __DIR__ . '/_header.php';
     <div>
         <p class="admin-eyebrow">Customer accounts</p>
         <h1>Members</h1>
-        <p>Search member details and deactivate or reactivate customer accounts.</p>
+        <p>Search member details, change account status, or delete accounts without order, customisation, or audit history.</p>
     </div>
 </div>
 
 <?php if (isset($_GET['saved'])): ?>
     <p class="admin-notice" role="status">Member status updated.</p>
+<?php endif; ?>
+<?php if (isset($_GET['deleted'])): ?>
+    <p class="admin-notice" role="status">Member account deleted.</p>
 <?php endif; ?>
 <?php if ($error !== ''): ?>
     <p class="admin-notice admin-notice-error" role="alert"><?= adminEscape($error) ?></p>
@@ -185,6 +266,13 @@ require __DIR__ . '/_header.php';
                                 <button type="submit" class="admin-secondary-button">
                                     <?= $member['user_status'] === 'active' ? 'Deactivate' : 'Reactivate' ?>
                                 </button>
+                            </form>
+                            <form method="post" class="inline-action-form"
+                                  onsubmit="return confirm('Permanently delete this member account? Addresses and cart data will also be removed; order or customisation history prevents deletion.')">
+                                <input type="hidden" name="csrf_token" value="<?= adminEscape($_SESSION['csrf_token']) ?>">
+                                <input type="hidden" name="action" value="delete_member">
+                                <input type="hidden" name="user_id" value="<?= (int) $member['user_id'] ?>">
+                                <button type="submit" class="admin-delete-button">Delete</button>
                             </form>
                         </td>
                     </tr>

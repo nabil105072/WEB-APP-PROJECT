@@ -31,6 +31,11 @@ assessment password rules, and stores an Argon2id hash. Do not put its password
 in the public repository; provide the test credentials through the private
 assessment submission.
 
+Products can be permanently deleted only when their variants have no cart,
+order, or customisation references. Categories can be deleted only when they
+contain no products. Customer accounts with order, customisation, or audit
+history must be deactivated instead. Orders and audit logs are retained.
+
 The dashboard reports successful sales using the selected date range and
 category. The category comparison chart continues to show every category.
 Low stock means five or fewer units across active product variants. Chart.js is
