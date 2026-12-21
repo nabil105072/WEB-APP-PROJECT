@@ -31,8 +31,8 @@ function getOrderById($pdo, $order_id, $user_id)
 {
     $sql = "SELECT *
             FROM orders
-            WHERE order_id = :order_id
-              AND user_id = :user_id";
+            WHERE order_id = :order_id   //mostimportantsecurity
+            AND user_id = :user_id";
 
     $stmt = $pdo->prepare($sql);
 
