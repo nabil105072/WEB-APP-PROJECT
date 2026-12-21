@@ -216,7 +216,7 @@ require __DIR__ . '/_header.php';
     <div>
         <p class="admin-eyebrow">Transactions</p>
         <h1>Orders</h1>
-        <p>Review order details and apply only valid status transitions.</p>
+        <p>Review order details and apply only valid status transitions. Orders and their transaction history are retained.</p>
     </div>
 </div>
 

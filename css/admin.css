@@ -355,6 +355,32 @@
   background: var(--surface-tint);
 }
 
+.admin-delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--status-danger);
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  color: var(--status-danger);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.admin-delete-button:hover {
+  background: var(--status-danger);
+  color: var(--surface-card);
+}
+
+.admin-row-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
 .variant-picker {
   margin-bottom: 1rem;
 }
