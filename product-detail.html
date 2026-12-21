@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craft Details &amp; Tote Studio | Tutu Marketplace</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <meta name="description" content="Inspect craft specifications, check real-time stock, and preview custom text and Sarawak motifs on your tote bag.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="detail">
+  <!-- Announcement Strip -->
+  <div class="top-ribbon">
+    <div class="container ribbon-inner">
+      <span>Borneo Artisan Collective &bull; Kota Samarahan &amp; Kuching</span>
+      <span class="ribbon-promo">Launch Promo: Use code <strong>TUTU20</strong> for 20% off any 2+ totes</span>
+    </div>
+  </div>
+
+  <!-- Primary Site Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-mark" aria-label="Tutu Marketplace Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="10" fill="#D92662"/>
+            <path d="M12 13V10C12 7.8 14.7 6 18 6C21.3 6 24 7.8 24 10V13" stroke="#FFFDF9" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M9 13H27L25.5 28H10.5L9 13Z" stroke="#FFFDF9" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M14 20L18 17L22 20L18 23L14 20Z" fill="#F4C95D"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Tutu Marketplace</strong>
+          <small>by ToteCharm.co</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <ul class="nav-list" id="navList">
+          <li class="nav-pill-track" aria-hidden="true"><span class="nav-pill-glide" id="navPillGlide"></span></li>
+          <li><a href="index.html" class="nav-link" data-nav-key="home">Home</a></li>
+          <li><a href="products.html" class="nav-link" data-nav-key="products">Explore Crafts</a></li>
+          <li><a href="product-detail.html?id=1" class="nav-link active" data-nav-key="detail" aria-current="page">Tote Studio</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-ghost btn-sm" id="authNavLink">Sign In</a>
+
+        <button type="button" class="likes-trigger" id="likesOpenBtn" aria-label="Open Liked crafts">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="action-label">Likes</span>
+          <span class="likes-badge" id="likesBadge">0</span>
+        </button>
+
+        <button type="button" class="cart-trigger" id="cartOpenBtn" aria-label="Open shopping bag">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="action-label">Bag</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sticky Header Context String -->
+    <div class="sticky-header-string" id="stickyHeaderString" aria-live="polite">
+      <div class="container sticky-string-inner">
+        <span class="sticky-string-dot" aria-hidden="true"></span>
+        <span class="sticky-string-text" id="stickyStringText">Tote Studio • Craft Details & Live Customiser</span>
+      </div>
+    </div>
+
+    <div class="pua-border" aria-hidden="true"></div>
+  </header>
+
+  <main id="mainContent">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="products.html">Explore Crafts</a>
+        <span aria-hidden="true">/</span>
+        <span id="breadcrumbCurrent">Product Details</span>
+      </nav>
+
+      <!-- Skeleton State for Detail Handoff -->
+      <div class="detail-skeleton" id="detailSkeleton" aria-hidden="true">
+        <div class="skeleton-box skeleton-stage"></div>
+        <div class="skeleton-detail-copy">
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line title"></div>
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line full"></div>
+          <div class="skeleton-line full"></div>
+          <div class="skeleton-box skeleton-panel"></div>
+        </div>
+      </div>
+
+      <section class="detail-layout" id="productDetailSection" aria-live="polite" hidden>
+        <div class="detail-media-col">
+          <div class="preview-stage" id="productPreviewStage">
+            <span class="stage-badge" id="detailCategoryBadge">Category</span>
+            <span class="stage-bestseller" id="detailBestsellerBadge" hidden>&#9733; Best Seller</span>
+            <div class="preview-artwork" id="detailArtworkMount"></div>
+            <div class="live-preview-overlay" id="liveCustomOverlay" hidden>
+              <span class="overlay-motif" id="overlayMotifLabel"></span>
+              <strong class="overlay-text" id="overlayCustomText"></strong>
+            </div>
+          </div>
+
+          <div class="detail-highlights">
+            <div class="highlight-chip">
+              <strong>Artisan Origin</strong>
+              <span id="detailArtisan">ToteCharm Studio, UNIMAS</span>
+            </div>
+            <div class="highlight-chip">
+              <strong>SKU Reference</strong>
+              <span id="detailSku" class="mono">TUTU-001</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-info-col">
+          <div class="status-line">
+            <span class="stock-pill" id="detailStockBadge">In Stock</span>
+            <span class="custom-pill" id="detailCustomBadge">Customisable</span>
+          </div>
+
+          <div class="detail-title-row">
+            <h1 id="detailTitle">Loading Craft Details&hellip;</h1>
+            <button type="button" class="detail-like-btn" id="detailLikeBtn" aria-pressed="false" aria-label="Like this craft">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span id="detailLikeText">Like</span>
+            </button>
+          </div>
+
+          <!-- Star Rating Row -->
+          <div class="detail-rating-row" id="detailRatingRow" aria-label="Customer rating"></div>
+
+          <div class="detail-price-row">
+            <span class="detail-price" id="detailPrice">RM 0.00</span>
+            <span class="addon-note" id="detailAddonNote" hidden>+ RM 4.00 Custom Print</span>
+          </div>
+
+          <p class="detail-description readable-measure" id="detailDescription"></p>
+
+          <form id="addToCartDetailForm" class="detail-form" novalidate>
+            <fieldset class="customiser-box" id="customiserFieldset">
+              <legend>Interactive Tote Customiser (+RM 4.00)</legend>
+
+              <div class="field-group">
+                <label>1. Canvas Base Colour</label>
+                <div class="swatch-row" role="radiogroup" aria-label="Select canvas colour">
+                  <button type="button" class="swatch-btn active" data-color="#FAF6F0" data-color-name="Natural Ecru" style="background:#FAF6F0;" aria-label="Natural Ecru"></button>
+                  <button type="button" class="swatch-btn" data-color="#1E1E24" data-color-name="Classic Black" style="background:#1E1E24;" aria-label="Classic Black"></button>
+                  <button type="button" class="swatch-btn" data-color="#14533C" data-color-name="Rainforest Emerald" style="background:#14533C;" aria-label="Rainforest Emerald"></button>
+                  <button type="button" class="swatch-btn" data-color="#FCE7EF" data-color-name="Tutu Blossom" style="background:#FCE7EF;" aria-label="Tutu Blossom"></button>
+                </div>
+                <small class="swatch-caption">Selected base: <strong id="selectedColorName">Natural Ecru</strong></small>
+              </div>
+
+              <div class="field-group">
+                <label for="motifSelect">2. Sarawak Motif / Print Style</label>
+                <select id="motifSelect" name="motif">
+                  <option value="none">Standard Design (No Add-On Fee)</option>
+                  <option value="Tutu Cursive Signature">Tutu Cursive Signature (+RM 4.00)</option>
+                  <option value="Kenyalang Hornbill Crest">Kenyalang Hornbill Crest (+RM 4.00)</option>
+                  <option value="Pua Kumbu Geometric Band">Pua Kumbu Geometric Band (+RM 4.00)</option>
+                  <option value="Kuching Waterfront Lineart">Kuching Waterfront Lineart (+RM 4.00)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="customTextInput">3. Personalised Name or Short Text (Optional, max 24 chars)</label>
+                <input type="text" id="customTextInput" name="custom_text" maxlength="24" placeholder="e.g. Aiman &bull; UNIMAS 2026">
+                <div class="input-meta">
+                  <small>Letters, numbers, spaces, and &bull; - ' only.</small>
+                  <small><span id="charCount">0</span>/24</small>
+                </div>
+                <p class="field-error" id="customTextError" role="alert"></p>
+              </div>
+            </fieldset>
+
+            <div class="purchase-controls">
+              <div class="qty-block">
+                <label for="detailQtyInput">Quantity</label>
+                <div class="qty-stepper">
+                  <button type="button" id="qtyMinusBtn" aria-label="Decrease quantity">&minus;</button>
+                  <input type="number" id="detailQtyInput" name="quantity" value="1" min="1" max="99" step="1" required>
+                  <button type="button" id="qtyPlusBtn" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg" id="detailAddBtn">Add to Craft Bag</button>
+            </div>
+            <p class="field-error" id="detailQtyError" role="alert"></p>
+          </form>
+
+          <!-- Mobile-Readable Craft Specs & Delivery Table -->
+          <div class="fulfilment-card">
+            <h3>Sarawak &amp; Malaysia Fulfilment Rates</h3>
+            <table class="responsive-table compact-table">
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">Zone</th>
+                  <th scope="col">Rate</th>
+                  <th scope="col">ETA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Method"><strong>UNIMAS Pickup</strong></td>
+                  <td data-label="Zone">Kota Samarahan</td>
+                  <td data-label="Rate"><span class="mono rate-free">Free</span></td>
+                  <td data-label="ETA">1&ndash;2 days</td>
+                </tr>
+                <tr>
+                  <td data-label="Method"><strong>Local Courier</strong></td>
+                  <td data-label="Zone">Kuching / Samarahan</td>
+                  <td data-label="Rate"><span class="mono">RM 5.00</span></td>
+                  <td data-label="ETA">1&ndash;3 days</td>
+                </tr>
+                <tr>
+                  <td data-label="Method"><strong>Sarawak Parcel</strong></td>
+                  <td data-label="Zone">Other Sarawak Towns</td>
+                  <td data-label="Rate"><span class="mono">RM 8&ndash;10</span></td>
+                  <td data-label="ETA">3&ndash;5 days</td>
+                </tr>
+                <tr>
+                  <td data-label="Method"><strong>West Malaysia</strong></td>
+                  <td data-label="Zone">Peninsular Tracked</td>
+                  <td data-label="Rate"><span class="mono">RM 12&ndash;15</span></td>
+                  <td data-label="ETA">4&ndash;7 days</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="relatedHeading">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">More From This Collection</span>
+            <h2 id="relatedHeading">Related Sarawak Crafts</h2>
+          </div>
+          <a href="products.html" class="text-link">See all products &rarr;</a>
+        </div>
+        <div class="product-grid" id="relatedProductsGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Shared Drawer Backdrop -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <!-- Slide-Over Likes Drawer (Opt-In Local Storage) -->
+  <aside class="side-drawer likes-drawer" id="likesDrawer" aria-label="Liked Crafts" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2>Your Likes</h2>
+        <p class="drawer-sub">Shortlist favourite Sarawak crafts &amp; totes</p>
+      </div>
+      <button type="button" class="icon-close" id="likesCloseBtn" aria-label="Close Likes">&times;</button>
+    </div>
+
+    <!-- Opt-In LocalStorage Persistence Switch -->
+    <div class="likes-storage-bar">
+      <div class="storage-copy">
+        <strong>Save Likes on this device</strong>
+        <small id="likesStorageHint">Session only &mdash; toggle on to keep Likes in local storage</small>
+      </div>
+      <label class="toggle-switch" aria-label="Save Likes to local storage">
+        <input type="checkbox" id="likesPersistToggle">
+        <span class="toggle-track" aria-hidden="true"></span>
+      </label>
+    </div>
+
+    <div class="drawer-body" id="likesItemsContainer">
+      <!-- Populated dynamically by js/app.js -->
+    </div>
+
+    <div class="drawer-footer">
+      <a href="products.html?liked=1" class="btn btn-secondary btn-block btn-sm" id="viewLikesCatalogBtn">Filter Likes in Catalog</a>
+      <button type="button" class="btn btn-ghost btn-block btn-sm" id="clearLikesBtn" disabled>Clear Likes</button>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Cart Preview Drawer -->
+  <aside class="side-drawer cart-drawer" id="cartDrawer" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2>Your Craft Bag</h2>
+        <p class="drawer-sub">Swipe left on an item or pick a quantity to remove &bull; Instant Undo</p>
+      </div>
+      <button type="button" class="icon-close" id="cartCloseBtn" aria-label="Close shopping bag">&times;</button>
+    </div>
+
+    <!-- Live TUTU20 Take-2 Tote Bundle Progress -->
+    <div class="bundle-meter" id="bundleMeter" hidden>
+      <div class="bundle-meter-top">
+        <span id="bundleMeterText">Add 2 tote bags to unlock 20% off (TUTU20)</span>
+        <button type="button" class="bundle-apply-chip" id="bundleQuickApplyBtn" hidden>Apply TUTU20</button>
+      </div>
+      <div class="bundle-track" aria-hidden="true">
+        <div class="bundle-fill" id="bundleMeterFill"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Populated dynamically by js/app.js -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="promo-box" id="promoBox">
+        <label for="promoInput" class="sr-only">Promo code</label>
+        <input type="text" id="promoInput" placeholder="Add items to use promo code" maxlength="20" disabled>
+        <button type="button" class="btn btn-secondary btn-sm" id="applyPromoBtn" disabled>Apply</button>
+      </div>
+      <p class="promo-feedback" id="promoFeedback" role="status"></p>
+
+      <div class="summary-rows">
+        <div class="summary-row"><span>Subtotal</span><strong id="cartSubtotal">RM 0.00</strong></div>
+        <div class="summary-row discount-row" id="discountRow" hidden><span>Promo Discount</span><strong id="cartDiscount">-RM 0.00</strong></div>
+        <div class="summary-row total-row"><span>Estimated Total</span><strong id="cartTotal">RM 0.00</strong></div>
+      </div>
+
+      <a href="checkout.html" class="btn btn-primary btn-block is-disabled" id="proceedCheckoutBtn" aria-disabled="true" tabindex="-1">Proceed to Checkout</a>
+      <button type="button" class="btn btn-ghost btn-block btn-sm" id="clearCartBtn" disabled>Clear Bag</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification with Instant Undo / Action Support -->
+  <div class="toast" id="toastNotice" role="status" aria-live="polite">
+    <span class="toast-msg" id="toastMsg"></span>
+    <button type="button" class="toast-undo-btn" id="toastUndoBtn" hidden>Undo</button>
+  </div>
+
+  <!-- Site Footer with Smooth Dynamic Dropdowns -->
+  <footer class="site-footer">
+    <div class="pua-border" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-mark">
+          <span class="brand-text">
+            <strong>Tutu Marketplace</strong>
+            <small>Carry Your Sarawak Vibe</small>
+          </span>
+        </div>
+        <p class="readable-measure">A student-founded digital marketplace in Kota Samarahan &amp; Kuching connecting local Sarawakian illustrators, weavers, and craft makers with everyday shoppers.</p>
+      </div>
+
+      <div class="footer-col footer-accordion" data-footer-section="marketplace">
+        <h3 class="footer-heading">
+          <button type="button" class="footer-accordion-trigger" aria-expanded="true" aria-controls="footerPanelMarketplace">
+            <span>Marketplace</span>
+            <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </h3>
+        <div class="footer-accordion-panel" id="footerPanelMarketplace">
+          <div class="footer-accordion-inner">
+            <ul>
+              <li><a href="products.html?category=Customisable+Tote+Bags">Customisable Tote Bags</a></li>
+              <li><a href="products.html?category=Sarawak-Inspired+Tote+Bags">Sarawak-Inspired Totes</a></li>
+              <li><a href="products.html?category=Locally+Designed+Accessories">Local Accessories</a></li>
+              <li><a href="products.html?category=Sarawak+Handicrafts">Sarawak Handicrafts</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col footer-accordion" data-footer-section="delivery">
+        <h3 class="footer-heading">
+          <button type="button" class="footer-accordion-trigger" aria-expanded="true" aria-controls="footerPanelDelivery">
+            <span>Delivery &amp; Pickup</span>
+            <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </h3>
+        <div class="footer-accordion-panel" id="footerPanelDelivery">
+          <div class="footer-accordion-inner">
+            <ul>
+              <li>UNIMAS Campus Pickup &mdash; Free (1&ndash;2 days)</li>
+              <li>Kuching &amp; Samarahan &mdash; RM 5.00</li>
+              <li>Sarawak Inter-Town &mdash; RM 8.00 &ndash; RM 10.00</li>
+              <li>Peninsular Malaysia &mdash; RM 12.00 &ndash; RM 15.00</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col footer-accordion" data-footer-section="studio">
+        <h3 class="footer-heading">
+          <button type="button" class="footer-accordion-trigger" aria-expanded="true" aria-controls="footerPanelStudio">
+            <span>Studio Info</span>
+            <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </h3>
+        <div class="footer-accordion-panel" id="footerPanelStudio">
+          <div class="footer-accordion-inner">
+            <ul>
+              <li>Base: Kota Samarahan, Sarawak</li>
+              <li>Payments: FPX, DuitNow QR, Cards</li>
+              <li>Project: TMN3223 Web App Dev</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> Tutu Marketplace (totecharm.co) &bull; JawBawls Team, UNIMAS.</p>
+      <p class="footer-note">Supporting Sarawak artisans &amp; UN SDG 4 Applied Digital Entrepreneurship.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
